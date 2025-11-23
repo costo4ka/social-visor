@@ -18,7 +18,7 @@ class DeapSeek(Model):
             api_key=api_key,
             base_url="https://api.deepseek.com"
         )
-        self.model_name = "deepseek-chat-v3"
+        self.model_name = "DeepSeek-V3.2-Exp"
 
     def predict(self, system, user):
         response = self.client.chat.completions.create(

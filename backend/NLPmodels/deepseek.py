@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 
-class DeapSeek(Model):
+class DeepSeek(Model):
     def __init__(self, config=None):
         super().__init__(config)
 

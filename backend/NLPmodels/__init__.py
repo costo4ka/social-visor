@@ -1,6 +1,8 @@
-from .deepseek import DeapSeek
+"""
+"""
+from .deepseek import DeepSeek
 
 
 __all__ = [
-    DeapSeek
+    DeepSeek
 ]

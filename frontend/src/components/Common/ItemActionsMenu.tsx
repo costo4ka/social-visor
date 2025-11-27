@@ -1,16 +1,23 @@
 import { IconButton } from "@chakra-ui/react"
+import { type QueryKey } from "@tanstack/react-query"
 import { BsThreeDotsVertical } from "react-icons/bs"
-import { MenuContent, MenuRoot, MenuTrigger } from "../ui/menu"
 
 import type { ItemPublic } from "@/client"
 import DeleteItem from "../Items/DeleteItem"
 import EditItem from "../Items/EditItem"
+import { MenuContent, MenuRoot, MenuTrigger } from "../ui/menu"
 
 interface ItemActionsMenuProps {
   item: ItemPublic
+  entityName?: string
+  invalidateQueryKey?: QueryKey
 }
 
-export const ItemActionsMenu = ({ item }: ItemActionsMenuProps) => {
+export const ItemActionsMenu = ({
+  item,
+  entityName = "Item",
+  invalidateQueryKey = ["items"],
+}: ItemActionsMenuProps) => {
   return (
     <MenuRoot>
       <MenuTrigger asChild>
@@ -19,8 +26,16 @@ export const ItemActionsMenu = ({ item }: ItemActionsMenuProps) => {
         </IconButton>
       </MenuTrigger>
       <MenuContent>
-        <EditItem item={item} />
-        <DeleteItem id={item.id} />
+        <EditItem
+          item={item}
+          entityName={entityName}
+          invalidateQueryKey={invalidateQueryKey}
+        />
+        <DeleteItem
+          id={item.id}
+          entityName={entityName}
+          invalidateQueryKey={invalidateQueryKey}
+        />
       </MenuContent>
     </MenuRoot>
   )

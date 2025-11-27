@@ -1,5 +1,9 @@
 import { Button, DialogTitle, Text } from "@chakra-ui/react"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
+import {
+  type QueryKey,
+  useMutation,
+  useQueryClient,
+} from "@tanstack/react-query"
 import { useState } from "react"
 import { useForm } from "react-hook-form"
 import { FiTrash2 } from "react-icons/fi"
@@ -17,8 +21,19 @@ import {
 } from "@/components/ui/dialog"
 import useCustomToast from "@/hooks/useCustomToast"
 
-const DeleteItem = ({ id }: { id: string }) => {
+interface DeleteItemProps {
+  id: string
+  entityName?: string
+  invalidateQueryKey?: QueryKey
+}
+
+const DeleteItem = ({
+  id,
+  entityName = "Item",
+  invalidateQueryKey = ["items"],
+}: DeleteItemProps) => {
   const [isOpen, setIsOpen] = useState(false)
+  const entityLowerCase = entityName.toLowerCase()
   const queryClient = useQueryClient()
   const { showSuccessToast, showErrorToast } = useCustomToast()
   const {
@@ -33,14 +48,14 @@ const DeleteItem = ({ id }: { id: string }) => {
   const mutation = useMutation({
     mutationFn: deleteItem,
     onSuccess: () => {
-      showSuccessToast("The item was deleted successfully")
+      showSuccessToast(`The ${entityLowerCase} was deleted successfully`)
       setIsOpen(false)
     },
     onError: () => {
-      showErrorToast("An error occurred while deleting the item")
+      showErrorToast(`An error occurred while deleting the ${entityLowerCase}`)
     },
     onSettled: () => {
-      queryClient.invalidateQueries()
+      queryClient.invalidateQueries({ queryKey: invalidateQueryKey })
     },
   })
 
@@ -59,7 +74,7 @@ const DeleteItem = ({ id }: { id: string }) => {
       <DialogTrigger asChild>
         <Button variant="ghost" size="sm" colorPalette="red">
           <FiTrash2 fontSize="16px" />
-          Delete Item
+          Delete {entityName}
         </Button>
       </DialogTrigger>
 
@@ -67,12 +82,12 @@ const DeleteItem = ({ id }: { id: string }) => {
         <form onSubmit={handleSubmit(onSubmit)}>
           <DialogCloseTrigger />
           <DialogHeader>
-            <DialogTitle>Delete Item</DialogTitle>
+            <DialogTitle>Delete {entityName}</DialogTitle>
           </DialogHeader>
           <DialogBody>
             <Text mb={4}>
-              This item will be permanently deleted. Are you sure? You will not
-              be able to undo this action.
+              This {entityLowerCase} will be permanently deleted. Are you sure?
+              You will not be able to undo this action.
             </Text>
           </DialogBody>
 

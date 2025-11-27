@@ -6,7 +6,11 @@ import {
   Text,
   VStack,
 } from "@chakra-ui/react"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
+import {
+  type QueryKey,
+  useMutation,
+  useQueryClient,
+} from "@tanstack/react-query"
 import { useState } from "react"
 import { type SubmitHandler, useForm } from "react-hook-form"
 import { FaExchangeAlt } from "react-icons/fa"
@@ -28,6 +32,8 @@ import { Field } from "../ui/field"
 
 interface EditItemProps {
   item: ItemPublic
+  entityName?: string
+  invalidateQueryKey?: QueryKey
 }
 
 interface ItemUpdateForm {
@@ -35,8 +41,13 @@ interface ItemUpdateForm {
   description?: string
 }
 
-const EditItem = ({ item }: EditItemProps) => {
+const EditItem = ({
+  item,
+  entityName = "Item",
+  invalidateQueryKey = ["items"],
+}: EditItemProps) => {
   const [isOpen, setIsOpen] = useState(false)
+  const entityLowerCase = entityName.toLowerCase()
   const queryClient = useQueryClient()
   const { showSuccessToast } = useCustomToast()
   const {
@@ -57,7 +68,7 @@ const EditItem = ({ item }: EditItemProps) => {
     mutationFn: (data: ItemUpdateForm) =>
       ItemsService.updateItem({ id: item.id, requestBody: data }),
     onSuccess: () => {
-      showSuccessToast("Item updated successfully.")
+      showSuccessToast(`${entityName} updated successfully.`)
       reset()
       setIsOpen(false)
     },
@@ -65,7 +76,7 @@ const EditItem = ({ item }: EditItemProps) => {
       handleError(err)
     },
     onSettled: () => {
-      queryClient.invalidateQueries({ queryKey: ["items"] })
+      queryClient.invalidateQueries({ queryKey: invalidateQueryKey })
     },
   })
 
@@ -83,16 +94,18 @@ const EditItem = ({ item }: EditItemProps) => {
       <DialogTrigger asChild>
         <Button variant="ghost">
           <FaExchangeAlt fontSize="16px" />
-          Edit Item
+          Edit {entityName}
         </Button>
       </DialogTrigger>
       <DialogContent>
         <form onSubmit={handleSubmit(onSubmit)}>
           <DialogHeader>
-            <DialogTitle>Edit Item</DialogTitle>
+            <DialogTitle>Edit {entityName}</DialogTitle>
           </DialogHeader>
           <DialogBody>
-            <Text mb={4}>Update the item details below.</Text>
+            <Text mb={4}>
+              Update the {entityLowerCase} details below.
+            </Text>
             <VStack gap={4}>
               <Field
                 required

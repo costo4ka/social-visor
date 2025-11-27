@@ -1,4 +1,8 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query"
+import {
+  type QueryKey,
+  useMutation,
+  useQueryClient,
+} from "@tanstack/react-query"
 import { type SubmitHandler, useForm } from "react-hook-form"
 
 import {
@@ -27,8 +31,17 @@ import {
 } from "../ui/dialog"
 import { Field } from "../ui/field"
 
-const AddItem = () => {
+interface AddItemProps {
+  entityName?: string
+  invalidateQueryKey?: QueryKey
+}
+
+const AddItem = ({
+  entityName = "Item",
+  invalidateQueryKey = ["items"],
+}: AddItemProps) => {
   const [isOpen, setIsOpen] = useState(false)
+  const entityLowerCase = entityName.toLowerCase()
   const queryClient = useQueryClient()
   const { showSuccessToast } = useCustomToast()
   const {
@@ -49,7 +62,7 @@ const AddItem = () => {
     mutationFn: (data: ItemCreate) =>
       ItemsService.createItem({ requestBody: data }),
     onSuccess: () => {
-      showSuccessToast("Item created successfully.")
+      showSuccessToast(`${entityName} created successfully.`)
       reset()
       setIsOpen(false)
     },
@@ -57,7 +70,7 @@ const AddItem = () => {
       handleError(err)
     },
     onSettled: () => {
-      queryClient.invalidateQueries({ queryKey: ["items"] })
+      queryClient.invalidateQueries({ queryKey: invalidateQueryKey })
     },
   })
 
@@ -73,18 +86,20 @@ const AddItem = () => {
       onOpenChange={({ open }) => setIsOpen(open)}
     >
       <DialogTrigger asChild>
-        <Button value="add-item" my={4}>
+        <Button value={`add-${entityLowerCase}`} my={4}>
           <FaPlus fontSize="16px" />
-          Add Item
+          Add {entityName}
         </Button>
       </DialogTrigger>
       <DialogContent>
         <form onSubmit={handleSubmit(onSubmit)}>
           <DialogHeader>
-            <DialogTitle>Add Item</DialogTitle>
+            <DialogTitle>Add {entityName}</DialogTitle>
           </DialogHeader>
           <DialogBody>
-            <Text mb={4}>Fill in the details to add a new item.</Text>
+            <Text mb={4}>
+              Fill in the details to add a new {entityLowerCase}.
+            </Text>
             <VStack gap={4}>
               <Field
                 required

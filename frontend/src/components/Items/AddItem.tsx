@@ -37,7 +37,7 @@ interface AddItemProps {
 }
 
 const AddItem = ({
-  entityName = "Item",
+  entityName = "запись",
   invalidateQueryKey = ["items"],
 }: AddItemProps) => {
   const [isOpen, setIsOpen] = useState(false)
@@ -62,7 +62,7 @@ const AddItem = ({
     mutationFn: (data: ItemCreate) =>
       ItemsService.createItem({ requestBody: data }),
     onSuccess: () => {
-      showSuccessToast(`${entityName} created successfully.`)
+      showSuccessToast(`${entityName} успешно создана.`)
       reset()
       setIsOpen(false)
     },
@@ -88,31 +88,31 @@ const AddItem = ({
       <DialogTrigger asChild>
         <Button value={`add-${entityLowerCase}`} my={4}>
           <FaPlus fontSize="16px" />
-          Add {entityName}
+          Добавить {entityName}
         </Button>
       </DialogTrigger>
       <DialogContent>
         <form onSubmit={handleSubmit(onSubmit)}>
           <DialogHeader>
-            <DialogTitle>Add {entityName}</DialogTitle>
+            <DialogTitle>Добавить {entityName}</DialogTitle>
           </DialogHeader>
           <DialogBody>
             <Text mb={4}>
-              Fill in the details to add a new {entityLowerCase}.
+              Заполните данные, чтобы добавить новую {entityLowerCase}.
             </Text>
             <VStack gap={4}>
               <Field
                 required
                 invalid={!!errors.title}
                 errorText={errors.title?.message}
-                label="Title"
+                label="Название"
               >
                 <Input
                   id="title"
                   {...register("title", {
-                    required: "Title is required.",
+                    required: "Поле «Название» обязательно.",
                   })}
-                  placeholder="Title"
+                  placeholder="Название"
                   type="text"
                 />
               </Field>
@@ -120,12 +120,12 @@ const AddItem = ({
               <Field
                 invalid={!!errors.description}
                 errorText={errors.description?.message}
-                label="Description"
+                label="Описание"
               >
                 <Input
                   id="description"
                   {...register("description")}
-                  placeholder="Description"
+                  placeholder="Описание"
                   type="text"
                 />
               </Field>
@@ -139,7 +139,7 @@ const AddItem = ({
                 colorPalette="gray"
                 disabled={isSubmitting}
               >
-                Cancel
+                Отмена
               </Button>
             </DialogActionTrigger>
             <Button
@@ -148,7 +148,7 @@ const AddItem = ({
               disabled={!isValid}
               loading={isSubmitting}
             >
-              Save
+              Сохранить
             </Button>
           </DialogFooter>
         </form>

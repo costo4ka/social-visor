@@ -83,9 +83,9 @@ function SignUp() {
                 id="full_name"
                 minLength={3}
                 {...register("full_name", {
-                  required: "Full Name is required",
+                  required: "Полное имя обязательно",
                 })}
-                placeholder="Full Name"
+                placeholder="Полное имя"
                 type="text"
               />
             </InputGroup>
@@ -96,7 +96,7 @@ function SignUp() {
               <Input
                 id="email"
                 {...register("email", {
-                  required: "Email is required",
+                  required: "Email обязателен",
                   pattern: emailPattern,
                 })}
                 placeholder="Email"
@@ -108,23 +108,23 @@ function SignUp() {
             type="password"
             startElement={<FiLock />}
             {...register("password", passwordRules())}
-            placeholder="Password"
+            placeholder="Пароль"
             errors={errors}
           />
           <PasswordInput
             type="confirm_password"
             startElement={<FiLock />}
             {...register("confirm_password", confirmPasswordRules(getValues))}
-            placeholder="Confirm Password"
+            placeholder="Подтвердите пароль"
             errors={errors}
           />
           <Button variant="solid" type="submit" loading={isSubmitting}>
-            Sign Up
+            Зарегестрироваться
           </Button>
           <Text>
-            Already have an account?{" "}
+            Уже есть аккаунт?{" "}
             <RouterLink to="/login" className="main-link">
-              Log In
+              Войти
             </RouterLink>
           </Text>
         </Container>

@@ -9,13 +9,13 @@ import { MenuContent, MenuRoot, MenuTrigger } from "../ui/menu"
 
 interface ItemActionsMenuProps {
   item: ItemPublic
-  entityName?: string
+  entityName: string // ← убрано значение по умолчанию — теперь обязательно
   invalidateQueryKey?: QueryKey
 }
 
 export const ItemActionsMenu = ({
   item,
-  entityName = "Item",
+  entityName,
   invalidateQueryKey = ["items"],
 }: ItemActionsMenuProps) => {
   return (

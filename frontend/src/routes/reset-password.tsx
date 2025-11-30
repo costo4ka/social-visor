@@ -54,7 +54,7 @@ function ResetPassword() {
   const mutation = useMutation({
     mutationFn: resetPassword,
     onSuccess: () => {
-      showSuccessToast("Password updated successfully.")
+      showSuccessToast("Пароль успешно обновлён.")
       reset()
       navigate({ to: "/login" })
     },
@@ -79,27 +79,27 @@ function ResetPassword() {
       centerContent
     >
       <Heading size="xl" color="ui.main" textAlign="center" mb={2}>
-        Reset Password
+        Сброс пароля
       </Heading>
       <Text textAlign="center">
-        Please enter your new password and confirm it to reset your password.
+        Введите новый пароль и подтвердите его для сброса.
       </Text>
       <PasswordInput
         startElement={<FiLock />}
         type="new_password"
         errors={errors}
         {...register("new_password", passwordRules())}
-        placeholder="New Password"
+        placeholder="Новый пароль"
       />
       <PasswordInput
         startElement={<FiLock />}
         type="confirm_password"
         errors={errors}
         {...register("confirm_password", confirmPasswordRules(getValues))}
-        placeholder="Confirm Password"
+        placeholder="Подтвердите парль"
       />
       <Button variant="solid" type="submit">
-        Reset Password
+        Сбросить пароль
       </Button>
     </Container>
   )

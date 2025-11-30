@@ -94,17 +94,17 @@ const EditItem = ({
       <DialogTrigger asChild>
         <Button variant="ghost">
           <FaExchangeAlt fontSize="16px" />
-          Edit {entityName}
+          Редактировать {entityName}
         </Button>
       </DialogTrigger>
       <DialogContent>
         <form onSubmit={handleSubmit(onSubmit)}>
           <DialogHeader>
-            <DialogTitle>Edit {entityName}</DialogTitle>
+            <DialogTitle>Редактировать {entityName}</DialogTitle>
           </DialogHeader>
           <DialogBody>
             <Text mb={4}>
-              Update the {entityLowerCase} details below.
+              Измените данные {entityLowerCase}.
             </Text>
             <VStack gap={4}>
               <Field
@@ -146,11 +146,11 @@ const EditItem = ({
                   colorPalette="gray"
                   disabled={isSubmitting}
                 >
-                  Cancel
+                  Отмена
                 </Button>
               </DialogActionTrigger>
               <Button variant="solid" type="submit" loading={isSubmitting}>
-                Save
+                Сохранить
               </Button>
             </ButtonGroup>
           </DialogFooter>

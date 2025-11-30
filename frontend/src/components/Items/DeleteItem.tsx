@@ -74,7 +74,7 @@ const DeleteItem = ({
       <DialogTrigger asChild>
         <Button variant="ghost" size="sm" colorPalette="red">
           <FiTrash2 fontSize="16px" />
-          Delete {entityName}
+          Удалить {entityName}
         </Button>
       </DialogTrigger>
 
@@ -82,12 +82,11 @@ const DeleteItem = ({
         <form onSubmit={handleSubmit(onSubmit)}>
           <DialogCloseTrigger />
           <DialogHeader>
-            <DialogTitle>Delete {entityName}</DialogTitle>
+            <DialogTitle>Удалить {entityName}</DialogTitle>
           </DialogHeader>
           <DialogBody>
             <Text mb={4}>
-              This {entityLowerCase} will be permanently deleted. Are you sure?
-              You will not be able to undo this action.
+              Вы уверены, что хотите удалить эту {entityName}?
             </Text>
           </DialogBody>
 
@@ -98,7 +97,7 @@ const DeleteItem = ({
                 colorPalette="gray"
                 disabled={isSubmitting}
               >
-                Cancel
+                Отмена
               </Button>
             </DialogActionTrigger>
             <Button
@@ -107,7 +106,7 @@ const DeleteItem = ({
               type="submit"
               loading={isSubmitting}
             >
-              Delete
+              Удалить
             </Button>
           </DialogFooter>
         </form>

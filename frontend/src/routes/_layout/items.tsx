@@ -70,9 +70,9 @@ function ItemsTable() {
             <FiSearch />
           </EmptyState.Indicator>
           <VStack textAlign="center">
-            <EmptyState.Title>You don't have any items yet</EmptyState.Title>
+            <EmptyState.Title>У вас пока нет аудиторий</EmptyState.Title>
             <EmptyState.Description>
-              Add a new item to get started
+              Добавьте новую аудиторию, чтобы начать
             </EmptyState.Description>
           </VStack>
         </EmptyState.Content>
@@ -86,9 +86,9 @@ function ItemsTable() {
         <Table.Header>
           <Table.Row>
             <Table.ColumnHeader w="30%">ID</Table.ColumnHeader>
-            <Table.ColumnHeader w="30%">Title</Table.ColumnHeader>
-            <Table.ColumnHeader w="30%">Description</Table.ColumnHeader>
-            <Table.ColumnHeader w="10%">Actions</Table.ColumnHeader>
+            <Table.ColumnHeader w="30%">Название</Table.ColumnHeader>
+            <Table.ColumnHeader w="30%">Описание</Table.ColumnHeader>
+            <Table.ColumnHeader w="10%">Действия</Table.ColumnHeader>
           </Table.Row>
         </Table.Header>
         <Table.Body>
@@ -105,10 +105,14 @@ function ItemsTable() {
                 truncate
                 maxW="30%"
               >
-                {item.description || "N/A"}
+                {item.description || "Н/Д"}
               </Table.Cell>
               <Table.Cell width="10%">
-                <ItemActionsMenu item={item} />
+                <ItemActionsMenu
+                  item={item}
+                  entityName="аудиторию"
+                  invalidateQueryKey={["items"]}
+                />
               </Table.Cell>
             </Table.Row>
           ))}
@@ -135,10 +139,12 @@ function Items() {
   return (
     <Container maxW="full">
       <Heading size="lg" pt={12}>
-        Items Management
+        Аудитория
       </Heading>
-      <AddItem />
+      <AddItem entityName="аудиторию" invalidateQueryKey={["items"]} />
       <ItemsTable />
     </Container>
   )
 }
+
+export default Items

@@ -10,7 +10,7 @@ const Appearance = () => {
     <>
       <Container maxW="full">
         <Heading size="sm" py={4}>
-          Appearance
+          Внешний вид
         </Heading>
 
         <RadioGroup
@@ -19,9 +19,9 @@ const Appearance = () => {
           colorPalette="teal"
         >
           <Stack>
-            <Radio value="system">System</Radio>
-            <Radio value="light">Light Mode</Radio>
-            <Radio value="dark">Dark Mode</Radio>
+            <Radio value="system">Системный</Radio>
+            <Radio value="light">Светлая тема</Radio>
+            <Radio value="dark">Тёмная тема</Radio>
           </Stack>
         </RadioGroup>
       </Container>

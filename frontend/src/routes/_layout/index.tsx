@@ -1,6 +1,6 @@
 "use client"
 
-import { Container, Box, Button, Text, IconButton } from "@chakra-ui/react"
+import { Container, Box, Button, Text, IconButton, Flex } from "@chakra-ui/react"
 import {
     Field,
     Fieldset,
@@ -44,115 +44,111 @@ function Dashboard() {
         descName: string
     }
 
-    const AudienceBlock: React.FC<AudienceBlockProps> = ({
-                                                             legend,
-                                                             titleLabel,
-                                                             titleName,
-                                                             descLabel,
-                                                             descName,
-                                                         }) => {
-        return (
-            <Box position="relative" mb="40px">
+const AudienceBlock: React.FC<AudienceBlockProps> = ({
+  legend,
+  titleLabel,
+  titleName,
+  descLabel,
+  descName,
+}) => {
+  return (
+    <Box position="relative" mb="6">
 
-                {/* Кнопка справа сверху */}
-                <IconButton
-                    aria-label="menu"
-                    variant="ghost"
-                    size="lg"
-                    position="absolute"
-                    right="0"
-                    top="-10px"
+      <Fieldset.Root> {}
+
+        <Fieldset.Legend fontSize="lg" fontWeight="bold">{legend}</Fieldset.Legend>
+
+        <Field.Root>
+          <Field.Label fontSize="lg">{titleLabel}</Field.Label>
+          <Input name={titleName} fontSize="lg" h="12" /> {}
+        </Field.Root>
+
+        <Field.Root mt={2}>
+          <Field.Label fontSize="lg">{descLabel}</Field.Label>
+          <Textarea name={descName} fontSize="lg" h="32" /> {}
+        </Field.Root>
+
+      </Fieldset.Root>
+    </Box>
+  )
+}
+return (
+  <Container maxW="full" pl="40px">
+    <Box maxW="1200px">
+
+      <Box pt={12}>
+        <Flex gap={8} direction={{ base: "column", md: "row" }}>
+          <Box flex={1}>
+            <AudienceBlock
+              legend="Кто будет вашей аудиторией?"
+              titleLabel="Название аудитории"
+              titleName="audience_name"
+              descLabel="Описание аудитории"
+              descName="audience_description"
+            />
+          </Box>
+          <Box flex={1}>
+            <AudienceBlock
+              legend="Какая ваша гипотеза?"
+              titleLabel="Название гипотезы"
+              titleName="hypothesis_name"
+              descLabel="Описание гипотезы"
+              descName="hypothesis_description"
+            />
+          </Box>
+        </Flex>
+
+        <Box mt={8}>
+          <Select.Root
+            collection={platformCollection}
+            multiple
+            size="lg"
+            width="300px"
+            mb={4}
+          >
+            <Select.HiddenSelect />
+            <Select.Label fontSize="lg" fontWeight="bold">
+              Каналы привлечения
+            </Select.Label>
+            <Select.Control>
+              <Select.Trigger>
+                <Select.ValueText placeholder="Выберите каналы" />
+              </Select.Trigger>
+              <Select.IndicatorGroup>
+                <Select.Indicator />
+              </Select.IndicatorGroup>
+            </Select.Control>
+            <Portal>
+              <Select.Positioner>
+                <Select.Content
+                  style={{ minWidth: "var(--popper-anchor-width)" }}
                 >
-                    <LuMenu size={24} />
-                </IconButton>
+                  {platformCategories.map(([category, items]) => (
+                    <Select.ItemGroup key={category}>
+                      <Select.ItemGroupLabel>{category}</Select.ItemGroupLabel>
+                      {items.map((item) => (
+                        <Select.Item key={item.value} item={item}>
+                          <Select.ItemIndicator />
+                          {item.label}
+                        </Select.Item>
+                      ))}
+                    </Select.ItemGroup>
+                  ))}
+                </Select.Content>
+              </Select.Positioner>
+            </Portal>
+          </Select.Root>
 
-                <Fieldset.Root size="lg">
-                    <Fieldset.Legend>{legend}</Fieldset.Legend>
+          <Text fontSize="xs" color="gray.500" mb={2}>
+            мама, я не могу остановиться
+          </Text>
 
-                    <Field.Root>
-                        <Field.Label>{titleLabel}</Field.Label>
-                        <Input name={titleName} />
-                    </Field.Root>
-
-                    <Field.Root>
-                        <Field.Label>{descLabel}</Field.Label>
-                        <Textarea name={descName} />
-                    </Field.Root>
-                </Fieldset.Root>
-            </Box>
-        )
-    }
-
-    return (
-        <Container maxW="full" pl="40px">
-            <Box maxW="600px">
-
-                <AudienceBlock
-                    legend="Кто будет вашей аудиторией?"
-                    titleLabel="Название аудитории"
-                    titleName="audience_name"
-                    descLabel="Описание аудитории"
-                    descName="audience_description"
-                />
-
-                <AudienceBlock
-                    legend="Какая ваша гипотеза?"
-                    titleLabel="Название гипотезы"
-                    titleName="hypothesis_name"
-                    descLabel="Описание гипотезы"
-                    descName="hypothesis_description"
-                />
-
-                {/* Мультиселект как в твоем оригинале */}
-                <Select.Root
-                    collection={platformCollection}
-                    multiple
-                    size="md"
-                    width="300px"
-                    mb="20px"
-                >
-                    <Select.HiddenSelect />
-                    <Select.Label>Каналы привлечения</Select.Label>
-
-                    <Select.Control>
-                        <Select.Trigger>
-                            <Select.ValueText placeholder="Выберите каналы" />
-                        </Select.Trigger>
-                        <Select.IndicatorGroup>
-                            <Select.Indicator />
-                        </Select.IndicatorGroup>
-                    </Select.Control>
-
-                    <Portal>
-                        <Select.Positioner>
-                            <Select.Content
-                                style={{ minWidth: "var(--popper-anchor-width)" }}
-                            >
-                                {platformCategories.map(([category, items]) => (
-                                    <Select.ItemGroup key={category}>
-                                        <Select.ItemGroupLabel>{category}</Select.ItemGroupLabel>
-
-                                        {items.map((item) => (
-                                            <Select.Item key={item.value} item={item}>
-                                                <Select.ItemIndicator />
-                                                {item.label}
-                                            </Select.Item>
-                                        ))}
-                                    </Select.ItemGroup>
-                                ))}
-                            </Select.Content>
-                        </Select.Positioner>
-                    </Portal>
-                </Select.Root>
-
-                <Text fontSize="xs" color="gray.500" mb={2}>
-                    мама, я не могу остановиться
-                </Text>
-
-                <Button mt={2} colorScheme="blue" size="lg">
-                    ВПЕРЕД ВПЕРЕД ВПЕРЕД
-                </Button>
-            </Box>
-        </Container>
-    )
+          <Button mt={2} colorScheme="blue" size="lg">
+            ВПЕРЕД ВПЕРЕД ВПЕРЕД
+          </Button>
+        </Box>
+      </Box>
+    </Box>
+  </Container>
+)
 }

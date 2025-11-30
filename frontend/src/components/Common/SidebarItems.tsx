@@ -7,10 +7,10 @@ import type { IconType } from "react-icons/lib"
 import type { UserPublic } from "@/client"
 
 const items = [
-  { icon: FiHome, title: "Dashboard", path: "/" },
-  { icon: FiBriefcase, title: "Audiense", path: "/items" },
-  { icon: FiLayers, title: "Hypothesis", path: "/hypothesis" },
-  { icon: FiSettings, title: "User Settings", path: "/settings" },
+  { icon: FiHome, title: "Главная", path: "/" },
+  { icon: FiBriefcase, title: "Аудитория", path: "/items" },
+  { icon: FiLayers, title: "Гипотезы", path: "/hypothesis" },
+  { icon: FiSettings, title: "Настройки профиля", path: "/settings" },
 ]
 
 interface SidebarItemsProps {
@@ -28,7 +28,7 @@ const SidebarItems = ({ onClose }: SidebarItemsProps) => {
   const currentUser = queryClient.getQueryData<UserPublic>(["currentUser"])
 
   const finalItems: Item[] = currentUser?.is_superuser
-    ? [...items, { icon: FiUsers, title: "Admin", path: "/admin" }]
+    ? [...items, { icon: FiUsers, title: "Админ", path: "/admin" }]
     : items
 
   const listItems = finalItems.map(({ icon, title, path }) => (
@@ -52,7 +52,7 @@ const SidebarItems = ({ onClose }: SidebarItemsProps) => {
   return (
     <>
       <Text fontSize="xs" px={4} py={2} fontWeight="bold">
-        Menu
+        Меню
       </Text>
       <Box>{listItems}</Box>
     </>

@@ -71,10 +71,10 @@ function HypothesisTable() {
           </EmptyState.Indicator>
           <VStack textAlign="center">
             <EmptyState.Title>
-              You don't have any hypotheses yet
+              У вас пока нет гипотез
             </EmptyState.Title>
             <EmptyState.Description>
-              Add a new hypothesis to get started
+              Добавьте новую гипотезу, чтобы начать
             </EmptyState.Description>
           </VStack>
         </EmptyState.Content>
@@ -88,9 +88,9 @@ function HypothesisTable() {
         <Table.Header>
           <Table.Row>
             <Table.ColumnHeader w="30%">ID</Table.ColumnHeader>
-            <Table.ColumnHeader w="30%">Title</Table.ColumnHeader>
-            <Table.ColumnHeader w="30%">Description</Table.ColumnHeader>
-            <Table.ColumnHeader w="10%">Actions</Table.ColumnHeader>
+            <Table.ColumnHeader w="30%">Название</Table.ColumnHeader>
+            <Table.ColumnHeader w="30%">Описание</Table.ColumnHeader>
+            <Table.ColumnHeader w="10%">Действия</Table.ColumnHeader>
           </Table.Row>
         </Table.Header>
         <Table.Body>
@@ -107,12 +107,12 @@ function HypothesisTable() {
                 truncate
                 maxW="30%"
               >
-                {item.description || "N/A"}
+                {item.description || "Н/Д"}
               </Table.Cell>
               <Table.Cell width="10%">
                 <ItemActionsMenu
                   item={item}
-                  entityName="Hypothesis"
+                  entityName="гипотезу"
                   invalidateQueryKey={["hypothesis"]}
                 />
               </Table.Cell>
@@ -141,10 +141,12 @@ function Hypothesis() {
   return (
     <Container maxW="full">
       <Heading size="lg" pt={12}>
-        Hypothesis Management
+        Гипотеза
       </Heading>
-      <AddItem entityName="Hypothesis" invalidateQueryKey={["hypothesis"]} />
+      <AddItem entityName="гипотезу" invalidateQueryKey={["hypothesis"]} />
       <HypothesisTable />
     </Container>
   )
 }
+
+export default Hypothesis

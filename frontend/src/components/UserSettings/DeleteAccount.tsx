@@ -6,11 +6,10 @@ const DeleteAccount = () => {
   return (
     <Container maxW="full">
       <Heading size="sm" py={4}>
-        Delete Account
+        Удаление аккаунта
       </Heading>
       <Text>
-        Permanently delete your data and everything associated with your
-        account.
+        Безвозвратно удалить все ваши данные и всё, что связано с аккаунтом.
       </Text>
       <DeleteConfirmation />
     </Container>

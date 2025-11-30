@@ -8,10 +8,10 @@ import UserInformation from "@/components/UserSettings/UserInformation"
 import useAuth from "@/hooks/useAuth"
 
 const tabsConfig = [
-  { value: "my-profile", title: "My profile", component: UserInformation },
-  { value: "password", title: "Password", component: ChangePassword },
-  { value: "appearance", title: "Appearance", component: Appearance },
-  { value: "danger-zone", title: "Danger zone", component: DeleteAccount },
+  { value: "my-profile", title: "Мой профиль", component: UserInformation },
+  { value: "password", title: "Пароль", component: ChangePassword },
+  { value: "appearance", title: "Внешний вид", component: Appearance },
+  { value: "danger-zone", title: "Опасная зона", component: DeleteAccount },
 ]
 
 export const Route = createFileRoute("/_layout/settings")({
@@ -31,7 +31,7 @@ function UserSettings() {
   return (
     <Container maxW="full">
       <Heading size="lg" textAlign={{ base: "center", md: "left" }} py={12}>
-        User Settings
+        Настройки профиля
       </Heading>
 
       <Tabs.Root defaultValue="my-profile" variant="subtle">

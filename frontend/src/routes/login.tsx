@@ -76,13 +76,16 @@ function Login() {
         />
         <Field
           invalid={!!errors.username}
-          errorText={errors.username?.message || !!error}
+          errorText={
+            errors.username?.message ||
+            (error && "Неверный email или пароль")
+          }
         >
           <InputGroup w="100%" startElement={<FiMail />}>
             <Input
               id="username"
               {...register("username", {
-                required: "Username is required",
+                required: "Username обязателен",
                 pattern: emailPattern,
               })}
               placeholder="Email"
@@ -94,19 +97,19 @@ function Login() {
           type="password"
           startElement={<FiLock />}
           {...register("password", passwordRules())}
-          placeholder="Password"
+          placeholder="Пароль"
           errors={errors}
         />
         <RouterLink to="/recover-password" className="main-link">
-          Forgot Password?
+          Забыли пароль?
         </RouterLink>
         <Button variant="solid" type="submit" loading={isSubmitting} size="md">
-          Log In
+          Войти
         </Button>
         <Text>
-          Don't have an account?{" "}
+          Нет аккаунта?{" "}
           <RouterLink to="/signup" className="main-link">
-            Sign Up
+            Зарегестрироваться
           </RouterLink>
         </Text>
       </Container>

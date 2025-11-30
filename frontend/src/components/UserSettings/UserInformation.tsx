@@ -50,7 +50,7 @@ const UserInformation = () => {
     mutationFn: (data: UserUpdateMe) =>
       UsersService.updateUserMe({ requestBody: data }),
     onSuccess: () => {
-      showSuccessToast("User updated successfully.")
+      showSuccessToast("Данные пользователя успещно обновлены.")
     },
     onError: (err: ApiError) => {
       handleError(err)
@@ -73,14 +73,14 @@ const UserInformation = () => {
     <>
       <Container maxW="full">
         <Heading size="sm" py={4}>
-          User Information
+          Информация о пользователе
         </Heading>
         <Box
           w={{ sm: "full", md: "50%" }}
           as="form"
           onSubmit={handleSubmit(onSubmit)}
         >
-          <Field label="Full name">
+          <Field label="Полное имя">
             {editMode ? (
               <Input
                 {...register("full_name", { maxLength: 30 })}
@@ -109,7 +109,7 @@ const UserInformation = () => {
             {editMode ? (
               <Input
                 {...register("email", {
-                  required: "Email is required",
+                  required: "Email обязателен",
                   pattern: emailPattern,
                 })}
                 type="email"
@@ -130,7 +130,7 @@ const UserInformation = () => {
               loading={editMode ? isSubmitting : false}
               disabled={editMode ? !isDirty || !getValues("email") : false}
             >
-              {editMode ? "Save" : "Edit"}
+              {editMode ? "Сохранить" : "Изменить"}
             </Button>
             {editMode && (
               <Button
@@ -139,7 +139,7 @@ const UserInformation = () => {
                 onClick={onCancel}
                 disabled={isSubmitting}
               >
-                Cancel
+                Отмена
               </Button>
             )}
           </Flex>

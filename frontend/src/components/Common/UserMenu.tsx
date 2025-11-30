@@ -40,7 +40,7 @@ const UserMenu = () => {
                 style={{ cursor: "pointer" }}
               >
                 <FiUser fontSize="18px" />
-                <Box flex="1">My Profile</Box>
+                <Box flex="1">Мой профиль</Box>
               </MenuItem>
             </Link>
 
@@ -52,7 +52,7 @@ const UserMenu = () => {
               style={{ cursor: "pointer" }}
             >
               <FiLogOut />
-              Log Out
+              Выйти 
             </MenuItem>
           </MenuContent>
         </MenuRoot>
